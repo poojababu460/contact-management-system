@@ -1,4 +1,4 @@
-apiVersion: v1
+npm run start:v3apiVersion: v1
 kind: Service
 metadata:
   name: contact-management-v3-service
