@@ -1,0 +1,29 @@
+{
+  "name": "contact-management-system",
+  "version": "3.0.0",
+  "description": "Contact Management System with 3 versions (v1, v2, v3)",
+  "main": "app.js",
+  "scripts": {
+    "start:all": "concurrently \"npm --prefix versions/v1 start\" \"npm --prefix versions/v2 start\" \"npm --prefix versions/v3 start\"",
+    "start:v1": "npm --prefix versions/v1 start",
+    "start:v2": "npm --prefix versions/v2 start",
+    "start:v3": "npm --prefix versions/v3 start",
+    "install:all": "npm install && npm --prefix versions/v1 install && npm --prefix versions/v2 install && npm --prefix versions/v3 install"
+  },
+  "keywords": [
+    "contact-management",
+    "nodejs",
+    "express",
+    "kubernetes",
+    "docker"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.1",
+    "nodemon": "^3.0.1"
+  }
+}

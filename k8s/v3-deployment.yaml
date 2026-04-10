@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: contact-management-v3
+  labels:
+    app: contact-management
+    version: v3
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: contact-management
+      version: v3
+  template:
+    metadata:
+      labels:
+        app: contact-management
+        version: v3
+    spec:
+      containers:
+      - name: contact-management-v3
+        image: contact-management-system:v3
+        ports:
+        - containerPort: 3003
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3003
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3003
+          initialDelaySeconds: 5
+          periodSeconds: 5

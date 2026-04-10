@@ -1,0 +1,23 @@
+{
+  "name": "contact-management-system-v1",
+  "version": "1.0.0",
+  "description": "Contact Management System v1 - Add and View contacts",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "contacts",
+    "management",
+    "v1"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
